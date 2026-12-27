@@ -1,0 +1,106 @@
+# Local development stack for the complaint and oversight platform.
+# Decisions 2, 34, 36, 37 and ADR 0005. Documented in docs/ops/local-development.md.
+# Every image is pinned, runs on this machine only and makes no outbound connection (OPS-01, SUP-04).
+# Ports bind to 127.0.0.1 so nothing is reachable from the network.
+
+name: complaint-platform
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    container_name: cp-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-complaint}
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:-postgres}
+      # Passwords for the four runtime roles created by infra/postgres/init/01-roles.sql (decision 31).
+      APP_MIGRATION_PASSWORD: ${APP_MIGRATION_PASSWORD:-migration}
+      APP_APPLICATION_PASSWORD: ${APP_APPLICATION_PASSWORD:-application}
+      APP_OPERATOR_PASSWORD: ${APP_OPERATOR_PASSWORD:-operator}
+      APP_RETENTION_PASSWORD: ${APP_RETENTION_PASSWORD:-retention}
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - log_min_duration_statement=500
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  valkey:
+    # Queue store for BullMQ (decision 37). Holds no durable state; never backed up (decision 34).
+    image: valkey/valkey:9.2.2-alpine
+    container_name: cp-valkey
+    command:
+      - valkey-server
+      - --appendonly
+      - "no"
+      - --save
+      - ""
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      - "127.0.0.1:${VALKEY_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  seaweedfs:
+    # S3-compatible object store for attachments (decision 37). Single-node mode for development:
+    # master, volume server, filer and S3 gateway in one process.
+    image: chrislusf/seaweedfs:4.59
+    container_name: cp-seaweedfs
+    command:
+      - server
+      - -dir=/data
+      - -ip.bind=0.0.0.0
+      - -master.volumeSizeLimitMB=256
+      - -volume.max=0
+      - -filer=true
+      - -s3=true
+      - -s3.port=8333
+      - -s3.config=/etc/seaweedfs/s3.json
+      - -s3.allowEmptyFolder=false
+    ports:
+      - "127.0.0.1:${S3_PORT:-8333}:8333"
+      - "127.0.0.1:${SEAWEEDFS_MASTER_PORT:-9333}:9333"
+      - "127.0.0.1:${SEAWEEDFS_FILER_PORT:-8888}:8888"
+    volumes:
+      - seaweedfs-data:/data
+      - ./seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && wget -q -O /dev/null http://127.0.0.1:8888/ && wget -q -O /dev/null --server-response http://127.0.0.1:8333/ 2>&1 | grep -q 'HTTP/'"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  mailpit:
+    # Mail sink: catches every message the worker sends; no mail leaves the machine (RUN-02, SLA-04).
+    image: axllent/mailpit:v1.35.1
+    container_name: cp-mailpit
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      MP_MAX_MESSAGES: "5000"
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_HTTP_PORT:-8025}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres-data:
+  seaweedfs-data:
