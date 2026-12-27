@@ -18,10 +18,10 @@ Updated: 2026-12-27
 ## Next (in order)
 
 1. Done: `docs/requirements/traceability.md` register (122 rows, Phase and Track assigned).
-2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by a second Claude session, all findings applied (decisions 31 to 36 added); awaiting the user's own review. Next: the policy-to-SQL spike on `spike/policy-sql`.
-3. Design doc 01: domain and record model (section 22).
-4. Design doc 02: multi-tenancy and isolation.
-5. Design doc 03: access policy engine (sections 8 to 10) with fixtures T1 to T7 as the test plan.
+2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by a second Claude session, all findings applied (decisions 31 to 36 added); awaiting the user's own review. ADR 0004 revised 2026-12-27 (decisions 48, 50). The policy-to-SQL spike on `spike/policy-sql` is blocked until Node 22 and pnpm are installed (Platform task).
+3. Done (draft): design doc 01 domain and record model, spec-reviewer findings applied, decisions 37 to 39; awaiting user review.
+4. Done (draft): design doc 02 multi-tenancy and isolation, spec-reviewer findings applied, decisions 40 to 43 and 48 to 50; awaiting user review.
+5. Done (draft): design doc 03 access policy engine with T1 to T7 as named tests, spec-reviewer findings applied, decisions 44 to 47 and 51; spike findings section to be filled once the toolchain exists.
 6. Design docs 04 workflow and execution, 05 timers and calendar, then 06 intake and channels, 07 integration catalogue, 08 deployment and operations.
 7. Code phase: pnpm workspace, Node 22, first migration (tenant, org tree, groups, audit), policy engine with T1 to T7 passing.
 
@@ -29,7 +29,7 @@ Updated: 2026-12-27
 
 | Track | State | Next |
 |---|---|---|
-| core | open, this session | policy-to-SQL spike, design docs 01-03 |
+| core | open, this session | spike once Node 22 exists; then contracts package conventions and first migration plan |
 | platform | open, no session yet | local Docker Compose stack, CI skeleton, integration and ops READMEs |
 | ui | open, limited scope | shadcn/ui setup, tokens, RTL proof, i18n; renderer waits for design doc 01 |
 | intake, workflow, timers | closed until M1 | |
