@@ -23,14 +23,14 @@ Updated: 2026-12-27
 4. Design doc 02: multi-tenancy and isolation.
 5. Design doc 03: access policy engine (sections 8 to 10) with fixtures T1 to T7 as the test plan.
 6. Design docs 04 workflow and execution, 05 timers and calendar, then 06 intake and channels, 07 integration catalogue, 08 deployment and operations.
-7. Code phase: pnpm workspace, Node 22, first migration (tenant, org tree, groups, audit), policy engine with T1 to T7 passing.
+7. Code phase: pnpm workspace and Node 22 toolchain exist (Platform, 2026-12-27); first migration (tenant, org tree, groups, audit), policy engine with T1 to T7 passing.
 
 ## Tracks
 
 | Track | State | Next |
 |---|---|---|
 | core | open, this session | policy-to-SQL spike, design docs 01-03 |
-| platform | open, no session yet | local Docker Compose stack, CI skeleton, integration and ops READMEs |
+| platform | open, session active | Done 2026-12-27: toolchain (fnm, Node 22, pnpm 12), decision 37 licences, Compose stack (`infra/`), CI skeleton, integration and ops READMEs. Next: adapter interfaces in `packages/contracts`, remaining OPS-01 component rows |
 | ui | open, limited scope | shadcn/ui setup, tokens, RTL proof, i18n; renderer waits for design doc 01 |
 | intake, workflow, timers | closed until M1 | |
 | specialist | closed until M2 | |

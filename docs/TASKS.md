@@ -24,12 +24,16 @@ Check items off as they finish. At each milestone move finished groups to Done a
 
 ## Platform
 
-- [ ] Install `fnm` through winget on the development machine; verify `.nvmrc` selects Node 22; install pnpm
-- [ ] Choose the queue store image (Redis 7.2 BSD, Redis 8 AGPL or Valkey BSD), verify MinIO community edition licence status, list font licences; record in `DECISIONS.md` (SUP-04, decision 36)
-- [ ] Docker Compose for local development: Postgres 16, queue store, MinIO, mail sink; `docs/ops/local-development.md`
-- [ ] GitHub Actions CI skeleton: lint, type check, unit tests, migration clean-apply job, policy fixtures gate (allowed to fail until M1)
-- [ ] `docs/integration/README.md`: adapter categories, per-tenant configuration shape, degraded-mode rule
-- [ ] `docs/ops/README.md`: topology sketch and the OPS-01 dependency list format
+- [x] Install `fnm` through winget on the development machine; verify `.nvmrc` selects Node 22; install pnpm (fnm 1.39, Node 22.24, pnpm 12.31 via corepack; PowerShell profile needs `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` by the user)
+- [x] Choose the queue store image (Redis 7.2 BSD, Redis 8 AGPL or Valkey BSD), verify MinIO community edition licence status, list font licences; record in `DECISIONS.md` (SUP-04, decision 36) — decision 37: Valkey, SeaweedFS replaces archived MinIO, OFL fonts
+- [ ] Core: amend ADR 0005 and ADR 0010 for decision 37 (SeaweedFS instead of MinIO, Valkey as the queue store); Platform proposes the wording
+- [x] Docker Compose for local development: Postgres 16, queue store, S3 store, mail sink; `docs/ops/local-development.md` (`infra/compose.yaml`, verified healthy 2026-12-27)
+- [x] GitHub Actions CI skeleton: lint, type check, unit tests, migration clean-apply job, policy fixtures gate (allowed to fail until M1) — `.github/workflows/ci.yml`, plus licence gate and Compose validation; root `package.json` and `pnpm-workspace.yaml` created
+- [ ] Remove `continue-on-error` from the policy-fixtures job at M1
+- [x] `docs/integration/README.md`: adapter categories, per-tenant configuration shape, degraded-mode rule
+- [x] `docs/ops/README.md`: topology sketch and the OPS-01 dependency list format
+- [ ] Propose `packages/contracts` adapter interfaces (`DirectorySource`, `IdentityProvider`, `MailboxSource`, `MailSender`, `SmsSender`) in a `contract/` pull request once Core publishes the tenant context type
+- [ ] Pick reverse proxy, metrics, log aggregation, backup tooling, key store and NTP client images; add their OPS-01 rows
 - [ ] Push the repository once the user provides the GitHub remote
 
 ## UI shell
