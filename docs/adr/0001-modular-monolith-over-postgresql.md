@@ -1,6 +1,6 @@
 # 0001. Modular monolith over PostgreSQL
 
-- **Status:** Accepted 2026-12-26
+- **Status:** Accepted 2026-12-26, revised 2026-12-27
 - **Date:** 2026-12-26
 - **Drivers:** RUN-01, RUN-02, OPS-01, OPS-04, NFR-03, SUP-04. Decision 2 in `docs/DECISIONS.md`.
 

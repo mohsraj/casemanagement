@@ -18,7 +18,7 @@ Updated: 2026-12-27
 ## Next (in order)
 
 1. Done: `docs/requirements/traceability.md` register (122 rows, Phase and Track assigned).
-2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by the user's independent review, all findings applied (decisions 31 to 36 added). Next: the policy-to-SQL spike on `spike/policy-sql`.
+2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by a second Claude session, all findings applied (decisions 31 to 36 added); awaiting the user's own review. Next: the policy-to-SQL spike on `spike/policy-sql`.
 3. Design doc 01: domain and record model (section 22).
 4. Design doc 02: multi-tenancy and isolation.
 5. Design doc 03: access policy engine (sections 8 to 10) with fixtures T1 to T7 as the test plan.

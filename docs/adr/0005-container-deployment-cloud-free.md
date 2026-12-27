@@ -1,6 +1,6 @@
 # 0005. Container deployment on customer-controlled hosts, cloud-free
 
-- **Status:** Accepted 2026-12-26
+- **Status:** Accepted 2026-12-26, revised 2026-12-27
 - **Date:** 2026-12-26
 - **Drivers:** OPS-01, OPS-02, OPS-03, OPS-04, SUP-04, AIG-01, NFR-02, NFR-03. Decisions 2 and 36.
 
@@ -10,7 +10,7 @@ OPS-01 requires on-premises installation with every component, external connecti
 
 ## Decision
 
-Ship the platform as OCI container images (api, worker, web, public) alongside PostgreSQL 16, Redis and MinIO containers, run on hosts the customer controls. Nothing calls out of the installation except adapters the customer configured.
+Ship the platform as OCI container images (api, worker, web, public) alongside PostgreSQL 16, a Redis-compatible queue store and MinIO containers, run on hosts the customer controls. Nothing calls out of the installation except adapters the customer configured.
 
 - The reference deployment is a Docker Compose stack for the pilot. A high-availability layout (replicated API and worker, PostgreSQL with a standby, MinIO distributed mode) is documented in the operations document (`docs/ops/`) for the NFR-02 availability target and can run on Compose or Kubernetes.
 - MinIO provides S3-compatible object storage for attachments, with per-tenant keys (ADR 0004), versioning and bucket replication for backup.

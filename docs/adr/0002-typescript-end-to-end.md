@@ -1,6 +1,6 @@
 # 0002. TypeScript end to end
 
-- **Status:** Accepted 2026-12-26
+- **Status:** Accepted 2026-12-26, revised 2026-12-27
 - **Date:** 2026-12-26
 - **Drivers:** WFL-05, POL-01, POL-05, section 10 acceptance check (fixtures through API and UI). Decisions 2 and 20.
 
