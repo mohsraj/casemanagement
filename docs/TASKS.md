@@ -6,16 +6,16 @@ Check items off as they finish. At each milestone move finished groups to Done a
 ## Core
 
 - [x] Generate `requirements/traceability.md` from the spec with Phase and Track columns
-- [ ] ADR 0001 modular monolith
-- [ ] ADR 0002 TypeScript stack
-- [ ] ADR 0003 PostgreSQL system of record, append-only history
-- [ ] ADR 0004 tenant model (shared database, RLS, per-tenant keys, institutions as parties, platform operator)
-- [ ] ADR 0005 container deployment, cloud-free
-- [ ] ADR 0006 shadcn/ui and RTL approach
-- [ ] ADR 0007 REST with OpenAPI
-- [ ] ADR 0008 separate public application
-- [ ] ADR 0009 Markdown spec as source of truth
-- [ ] ADR 0010 test stack
+- [x] ADR 0001 modular monolith
+- [x] ADR 0002 TypeScript stack
+- [x] ADR 0003 PostgreSQL system of record, append-only history
+- [x] ADR 0004 tenant model (shared database, RLS, per-tenant keys, institutions as parties, platform operator)
+- [x] ADR 0005 container deployment, cloud-free
+- [x] ADR 0006 shadcn/ui and RTL approach
+- [x] ADR 0007 REST with OpenAPI
+- [x] ADR 0008 separate public application
+- [x] ADR 0009 Markdown spec as source of truth
+- [x] ADR 0010 test stack
 - [ ] Spike: policy condition tree to SQL predicate compilation on `spike/policy-sql` (POL-01, POL-05); write findings into design doc 03, then delete the branch
 - [ ] Design doc 01 domain and record model; walk both section 22 trace-back scenarios
 - [ ] Design doc 02 multi-tenancy and isolation; per-table checklist; RLS policy template; operator role
@@ -25,7 +25,8 @@ Check items off as they finish. At each milestone move finished groups to Done a
 ## Platform
 
 - [ ] Install `fnm` through winget on the development machine; verify `.nvmrc` selects Node 22; install pnpm
-- [ ] Docker Compose for local development: Postgres 16, Redis, MinIO, mail sink; `docs/ops/local-development.md`
+- [ ] Choose the queue store image (Redis 7.2 BSD, Redis 8 AGPL or Valkey BSD), verify MinIO community edition licence status, list font licences; record in `DECISIONS.md` (SUP-04, decision 36)
+- [ ] Docker Compose for local development: Postgres 16, queue store, MinIO, mail sink; `docs/ops/local-development.md`
 - [ ] GitHub Actions CI skeleton: lint, type check, unit tests, migration clean-apply job, policy fixtures gate (allowed to fail until M1)
 - [ ] `docs/integration/README.md`: adapter categories, per-tenant configuration shape, degraded-mode rule
 - [ ] `docs/ops/README.md`: topology sketch and the OPS-01 dependency list format
