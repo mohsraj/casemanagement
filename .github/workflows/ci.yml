@@ -1,0 +1,134 @@
+# Continuous integration (decision 10, decision 19, ADR 0010).
+# Every job must pass on an empty workspace, so each script is `pnpm -r --if-present run <name>`.
+# Tracks add their package scripts: lint, typecheck, test, test:integration, test:fixtures, db:migrate, db:check.
+
+name: CI
+
+on:
+  push:
+    branches: [main, "track/**", "contract/**", "fix/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  # Development-only credentials matching infra/compose.yaml; never real secrets (OPS-06).
+  DATABASE_URL_MIGRATION: postgres://app_migration:migration@127.0.0.1:5432/complaint
+  DATABASE_URL_APPLICATION: postgres://app_application:application@127.0.0.1:5432/complaint
+  DATABASE_URL_OPERATOR: postgres://app_operator:operator@127.0.0.1:5432/complaint
+  DATABASE_URL_RETENTION: postgres://app_retention:retention@127.0.0.1:5432/complaint
+  QUEUE_URL: redis://127.0.0.1:6379
+  S3_ENDPOINT: http://127.0.0.1:8333
+  S3_ACCESS_KEY: devaccesskey
+  S3_SECRET_KEY: devsecretkey
+  SMTP_URL: smtp://127.0.0.1:1025
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm run lint
+
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm run typecheck
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm run test
+
+  licenses:
+    name: Licence gate (SUP-04)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm run licenses:check
+
+  migrations:
+    # Decision 19: every migration applied to a fresh database by the migration role, then a drift check.
+    name: Migrations clean-apply (ADR 0004, decision 19)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Start a fresh PostgreSQL with the four roles
+        run: docker compose -f infra/compose.yaml up -d --wait postgres
+      - name: Roles exist
+        run: |
+          docker compose -f infra/compose.yaml exec -T postgres \
+            psql -U postgres -d complaint -tAc "select rolname from pg_roles where rolname like 'app_%' order by 1" \
+            | tee roles.txt
+          test "$(wc -l < roles.txt)" -eq 4
+      - name: Apply every migration as the migration role
+        run: pnpm run db:migrate
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_MIGRATION }}
+      - name: Schema matches the migrations (drift check)
+        run: pnpm run db:check
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_MIGRATION }}
+      - name: Apply again (idempotent)
+        run: pnpm run db:migrate
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_MIGRATION }}
+      - if: always()
+        run: docker compose -f infra/compose.yaml logs postgres --tail 50 && docker compose -f infra/compose.yaml down -v
+
+  integration:
+    # ADR 0010: Testcontainers against real PostgreSQL, Valkey and SeaweedFS. Split from unit tests.
+    name: Integration tests (Testcontainers)
+    runs-on: ubuntu-24.04
+    needs: [unit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm run test:integration
+
+  policy-fixtures:
+    # Section 10 fixtures T1 to T7 through the API, then the UI (ADR 0010).
+    # Allowed to fail until milestone M1 (Foundation). Remove `continue-on-error` at M1.
+    name: Policy fixtures T1 to T7 (allowed to fail until M1)
+    runs-on: ubuntu-24.04
+    needs: [unit, migrations]
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Start the full local stack
+        run: docker compose -f infra/compose.yaml up -d --wait
+      - name: Apply migrations
+        run: pnpm run db:migrate
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_MIGRATION }}
+      - name: Run fixtures T1 to T7
+        run: pnpm run test:fixtures
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL_APPLICATION }}
+      - if: always()
+        run: docker compose -f infra/compose.yaml down -v
+
+  compose-config:
+    name: Compose file is valid
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f infra/compose.yaml config --quiet

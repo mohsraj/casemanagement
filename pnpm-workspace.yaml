@@ -1,0 +1,4 @@
+# pnpm workspace (decision 25). Tracks add their packages under these globs.
+packages:
+  - apps/*
+  - packages/*
