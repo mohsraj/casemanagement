@@ -16,10 +16,12 @@ Check items off as they finish. At each milestone move finished groups to Done a
 - [x] ADR 0008 separate public application
 - [x] ADR 0009 Markdown spec as source of truth
 - [x] ADR 0010 test stack
-- [ ] Spike: policy condition tree to SQL predicate compilation on `spike/policy-sql` (POL-01, POL-05); write findings into design doc 03, then delete the branch. Blocked 2026-12-27: machine has Node 16 and no pnpm (Platform toolchain task)
-- [x] Design doc 01 domain and record model; walk both section 22 trace-back scenarios (drafted 2026-12-27, reviewer findings applied, awaiting user review)
-- [x] Design doc 02 multi-tenancy and isolation; per-table checklist; RLS policy template; operator role (drafted 2026-12-27, reviewer findings applied, awaiting user review)
-- [x] Design doc 03 access policy engine; T1 to T7 as named tests; predicate compilation per POL-01 operator (drafted 2026-12-27, reviewer findings applied; spike findings section pending)
+- [ ] Spike: policy condition tree to SQL predicate compilation on `spike/policy-sql` (POL-01, POL-05); write findings into design doc 03, then delete the branch. Unblocked 2026-12-27: Node 22 and pnpm 12 installed through fnm (Platform)
+- [x] Design doc 01 domain and record model; walk both section 22 trace-back scenarios (Reviewed 2026-12-27)
+- [x] Design doc 02 multi-tenancy and isolation; per-table checklist; RLS policy template; operator role (Reviewed 2026-12-27)
+- [x] Design doc 03 access policy engine; T1 to T7 as named tests; predicate compilation per POL-01 operator (Reviewed 2026-12-27; spike findings section pending)
+- [x] ADR 0011 contracts package conventions (ADR 0002 follow-up, decision 60)
+- [ ] First migration plan: ordered foundation migrations, role bootstrap, tooling, physical table names, lint and CI gate; a section of design doc 02
 - [x] Run `spec-reviewer` on each design doc and record the result in its decisions log (two passes each: 01: 21 then 22 findings, 02: 10 then 15, 03: 18 then 14; all applied 2026-12-27)
 
 ## Platform

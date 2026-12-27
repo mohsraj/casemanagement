@@ -12,3 +12,4 @@ One decision per record, using `../templates/adr.md`. Create or supersede with `
 - [0008 Separate public application](0008-separate-public-application.md) — external and anonymous intake in its own app and host, no analytics, no shared session, restricted API.
 - [0009 Markdown as the spec's source of truth](0009-markdown-spec-as-source-of-truth.md) — permanent IDs, withdrawn not deleted, changelog, Word archived.
 - [0010 Test stack](0010-test-stack.md) — Vitest, Testcontainers for PostgreSQL, Redis and MinIO, Playwright in both directions; T1 to T7 run through API and UI.
+- [0011 Contracts package conventions](0011-contracts-package-conventions.md) — `@cop/contracts`: zod schemas and interfaces only, one runtime dependency, subpath per contract area with a named owner, versioned stored JSON, workspace-wide type check as the compatibility test.

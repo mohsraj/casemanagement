@@ -18,10 +18,10 @@ Updated: 2026-12-27
 ## Next (in order)
 
 1. Done: `docs/requirements/traceability.md` register (122 rows, Phase and Track assigned).
-2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by a second Claude session, all findings applied (decisions 31 to 36 added); awaiting the user's own review. ADR 0004 revised 2026-12-27 (decisions 48, 50). The policy-to-SQL spike on `spike/policy-sql` is blocked until Node 22 and pnpm are installed (Platform task).
-3. Done (draft): design doc 01 domain and record model, spec-reviewer findings applied, decisions 37 to 39; awaiting user review.
-4. Done (draft): design doc 02 multi-tenancy and isolation, spec-reviewer findings applied, decisions 40 to 43 and 48 to 50; awaiting user review.
-5. Done (draft): design doc 03 access policy engine with T1 to T7 as named tests, spec-reviewer findings applied, decisions 44 to 47 and 51; spike findings section to be filled once the toolchain exists.
+2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by a second Claude session, all findings applied (decisions 31 to 36 added); awaiting the user's own review. ADR 0004 revised 2026-12-27 (decisions 48, 50). The policy-to-SQL spike on `spike/policy-sql` is unblocked (Node 22 and pnpm 12 installed 2026-12-27) and is the Core track's next step. ADR 0011 contracts package conventions added 2026-12-27.
+3. Done: design doc 01 domain and record model, Reviewed 2026-12-27 (spec-reviewer twice, then user), decisions 37 to 39 and 52.
+4. Done: design doc 02 multi-tenancy and isolation, Reviewed 2026-12-27, decisions 40 to 43, 48 to 50, 53 and 54.
+5. Done: design doc 03 access policy engine with T1 to T7 as named tests, Reviewed 2026-12-27, decisions 44 to 47 and 51; spike findings section to be filled once the toolchain exists.
 6. Design docs 04 workflow and execution, 05 timers and calendar, then 06 intake and channels, 07 integration catalogue, 08 deployment and operations.
 7. Code phase: pnpm workspace, Node 22, first migration (tenant, org tree, groups, audit), policy engine with T1 to T7 passing.
 
@@ -29,7 +29,7 @@ Updated: 2026-12-27
 
 | Track | State | Next |
 |---|---|---|
-| core | open, this session | spike once Node 22 exists; then contracts package conventions and first migration plan |
+| core | open, this session | design doc 03 fixes from the user's review applied; spike `spike/policy-sql` next; then the first migration plan |
 | platform | open, no session yet | local Docker Compose stack, CI skeleton, integration and ops READMEs |
 | ui | open, limited scope | shadcn/ui setup, tokens, RTL proof, i18n; renderer waits for design doc 01 |
 | intake, workflow, timers | closed until M1 | |

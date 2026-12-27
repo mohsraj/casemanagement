@@ -28,10 +28,10 @@
 | ANO-04 | P | 03 | Privacy review | 2-intake | intake | | open | | |
 | ANO-05 | P | 03 | Identity separation | 2-intake | intake | 01 | open | | identity record and per-matter disclosure in 01 |
 | ANO-06 | P | 03 | Safe copies | 2-intake | intake | 01 | open | | generated labels in 01; rest in 06 |
-| ORG-01 | B | 04 | Organization tree | 0-foundation | core | 01 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| ORG-02 | B | 04 | Taxonomy | 0-foundation | core | 01 | designed | | design 2026-12-27; spec-reviewer findings applied |
+| ORG-01 | B | 04 | Organization tree | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
+| ORG-02 | B | 04 | Taxonomy | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
 | ORG-03 | B | 04 | Local administration | 0-foundation | core | | open | | |
-| ORG-04 | P | 04 | Forms and fields | 0-foundation | core | 01 | designed | | design 2026-12-27; spec-reviewer findings applied |
+| ORG-04 | P | 04 | Forms and fields | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
 | ORG-05 | P | 04 | Screening | 2-intake | intake | | open | | |
 | ORG-06 | P | 04 | Safe consolidation | 2-intake | intake | | open | | |
 | RTE-01 | B | 05 | Immediate routing | 1-baseline | intake | | open | | |
@@ -53,18 +53,18 @@
 | CAS-04 | P | 07 | Bank response | 3-workflow-cases | workflow | 01, 02 | open | | institution request and extract in 01; isolation in 02; portal in 06 |
 | CAS-05 | P | 07 | Disposition and remedy | 3-workflow-cases | workflow | 01 | open | | decision, notice, remedy records and closure gate in 01 |
 | CAS-06 | P | 07 | Review and appeal | 3-workflow-cases | workflow | 01 | open | | superseding decisions in 01 |
-| IAM-01 | B | 08 | Directorate boundary | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| IAM-02 | P | 08 | Nested groups | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| IAM-03 | P | 08 | Inheritance | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| IAM-04 | P | 08 | Membership sources | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| IAM-05 | P | 08 | Delegation | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| IAM-06 | P | 08 | Separation of duties | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| POL-01 | P | 09 | Visual conditions | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| POL-02 | P | 09 | Decision order | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| POL-03 | P | 09 | Protected records | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| POL-04 | P | 09 | Granularity | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| POL-05 | P | 09 | Consistent enforcement | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| POL-06 | P | 09 | Simulation and exceptions | 0-foundation | core | 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
+| IAM-01 | B | 08 | Directorate boundary | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| IAM-02 | P | 08 | Nested groups | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27 |
+| IAM-03 | P | 08 | Inheritance | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27 |
+| IAM-04 | P | 08 | Membership sources | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| IAM-05 | P | 08 | Delegation | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| IAM-06 | P | 08 | Separation of duties | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-01 | P | 09 | Visual conditions | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-02 | P | 09 | Decision order | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-03 | P | 09 | Protected records | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-04 | P | 09 | Granularity | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-05 | P | 09 | Consistent enforcement | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-06 | P | 09 | Simulation and exceptions | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
 | WFL-01 | P | 11 | Definitions | 3-workflow-cases | workflow | | open | | |
 | WFL-02 | P | 11 | Selection | 3-workflow-cases | workflow | | open | | |
 | WFL-03 | P | 11 | Transition checks | 3-workflow-cases | workflow | | open | | |
@@ -93,8 +93,8 @@
 | AUD-05 | P | 15 | Verification | 4-specialist | specialist | | open | | |
 | AUD-06 | P | 15 | Oversight review | 4-specialist | specialist | | open | | |
 | REP-01 | B | 16 | Management dashboard | 1-baseline | timers | | open | | |
-| REP-02 | B | 16 | Audit events | 0-foundation | core | 01 | designed | | design 2026-12-27; spec-reviewer findings applied |
-| REP-03 | P | 16 | Extended history | 0-foundation | core | 02, 03 | designed | | design 2026-12-27; spec-reviewer findings applied |
+| REP-02 | B | 16 | Audit events | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
+| REP-03 | P | 16 | Extended history | 0-foundation | core | 02, 03 | designed | | design doc Reviewed 2026-12-27 |
 | REP-04 | P | 16 | Operational measures | 5-ops-reporting | timers | | open | | |
 | REP-05 | P | 16 | Disclosure limits | 5-ops-reporting | timers | | open | | |
 | OPS-01 | B | 17 | Deployment | 1-baseline | platform | | open | | |
