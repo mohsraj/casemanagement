@@ -1,0 +1,36 @@
+# Decisions log
+
+Decisions taken with the user, in order. ADRs in `adr/` expand the technical ones. Reopen a decision only with a new entry here and, where technical, a superseding ADR.
+
+| # | Date | Decision | Where it is applied |
+|---|---|---|---|
+| 1 | 2026-12-26 | Real product to build and bid with, not a demo. | STATUS.md |
+| 2 | 2026-12-26 | TypeScript end to end: NestJS, Node 22, PostgreSQL 16, Drizzle, React, BullMQ on Redis, MinIO, containers. | ADR 0001, 0002, 0003, 0005 |
+| 3 | 2026-12-26 | All B and P requirements in scope; X built last behind a per-tenant off switch. | traceability.md phases |
+| 4 | 2026-12-26 | All identity and mail integrations in scope: LDAP, SAML, OIDC, IMAP, Exchange. | Platform track, design doc 09 |
+| 5 | 2026-12-26 | Documents first: register, ADRs, domain model, tenancy and policy engine before the first migration. | DOCUMENTATION_PLAN.md |
+| 6 | 2026-12-27 | Sole reviewer for now; parallel workers are Claude Code sessions; three live tracks maximum. | WORK_TRACKS.md |
+| 7 | 2026-12-27 | Multi-tenant for unrelated organizations in one installation; isolated installations of the same stack where needed. | ADR 0004 |
+| 8 | 2026-12-27 | No deadline yet; pace set by review capacity. | WORK_TRACKS.md cadence |
+| 9 | 2026-12-27 | Prototypes allowed on `spike/` branches during the documentation phase; never merged. First spike: policy-to-SQL compilation. | WORK_TRACKS.md |
+| 10 | 2026-12-27 | Private GitHub repository created by the user; GitHub Actions for CI. | Platform track |
+| 11 | 2026-12-27 | One task file `TASKS.md` for day-to-day items; register for requirement status; no issue tracker until a second person joins. | TASKS.md |
+| 12 | 2026-12-27 | Continuous flow, no fixed iterations; merge when green and designed; review in daily batches. | WORK_TRACKS.md |
+| 13 | 2026-12-27 | UI track starts limited to component library, tokens, RTL and i18n; forms renderer and case workspace wait for design doc 01. | tracks/ui.md |
+| 14 | 2026-12-27 | Spec co-owned and edited together. Markdown is the source of truth; Word archived; IDs permanent; withdrawn not deleted; changelog. | ADR 0009, requirements.md |
+| 15 | 2026-12-27 | Definition of done decided section by section as each is reached. | traceability.md Notes |
+| 16 | 2026-12-27 | Tenant isolation: one database, tenant column everywhere, row-level security as second lock, per-tenant attachment encryption keys. | ADR 0004, design doc 02 |
+| 17 | 2026-12-27 | Institutions responding to complaints (CAS-04) are parties inside a tenant with a restricted portal, not tenants. | design doc 01, 02 |
+| 18 | 2026-12-27 | Contract changes: own commit or pull request on `contract/` branch while development-only; formal Core approval later. | WORK_TRACKS.md |
+| 19 | 2026-12-27 | Tracks generate their own timestamp-named migrations; CI applies all to a fresh database and fails on drift. | WORK_TRACKS.md, Platform CI |
+| 20 | 2026-12-27 | Node 22 through `fnm` (winget), selected per project by `.nvmrc`; Node 16 stays for other projects. | Platform track |
+| 21 | 2026-12-27 | Platform operator role: provisions and suspends tenants, denied tenant case data, every access logged. | ADR 0004, design doc 02 |
+| 22 | 2026-12-27 | Each tenant brings its own identity provider (SAML or OIDC); local accounts as fallback and break-glass; LDAP sync optional for groups; anonymous reporters never authenticate. | design doc 09, 03 |
+| 23 | 2026-12-27 | Configuration only, never per-tenant code. | CLAUDE.md |
+| 24 | 2026-12-27 | Arabic and English for every tenant; per-tenant default and enabled languages; language codes are data. | design doc 01, UI track |
+| 25 | 2026-12-27 | Monorepo: `apps/api`, `apps/worker`, `apps/web`, `apps/public`, `packages/*`, `packages/contracts` shared. | WORK_TRACKS.md |
+| 26 | 2026-12-27 | shadcn/ui with Tailwind, Radix and TanStack Table; RTL via logical CSS and `dir`. | ADR 0006 |
+| 27 | 2026-12-27 | REST with OpenAPI generated from controllers, zod validation, generated typed client. | ADR 0007 |
+| 28 | 2026-12-27 | Separate `apps/public` for external and anonymous intake: no analytics, no shared session, restricted API. | ADR 0008 |
+| 29 | 2026-12-27 | Test stack: Vitest, Testcontainers (Postgres, Redis, MinIO), Playwright. | ADR 0010 |
+| 30 | 2026-12-27 | Core order: register, ADRs 0001 to 0010, policy-to-SQL spike, design docs 01 to 03. | tracks/core.md |
