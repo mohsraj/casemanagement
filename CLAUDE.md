@@ -82,6 +82,7 @@ apps/, packages/          pnpm workspace (created in the code phase; not yet pre
 - Do not narrow scope to the Bank baseline. If a requirement is deferred, record it in the register with a reason.
 - Ask before adding a runtime dependency that phones home or needs cloud access (OPS-01, SUP-04 forbid undisclosed external calls).
 - Write documents in plain English, short sentences, one idea per sentence. Arabic UI text is handled in the i18n layer, not in docs.
+- Record who reviewed a document truthfully. A review by a Claude session or agent is written as a Claude review, never as the user's; only the user records their own review, and only they move a document past "Reviewed by Claude".
 - Commit only when asked. Keep commits scoped to one requirement area and name the IDs in the message.
 - Tracks generate their own timestamp-named migrations; CI applies all migrations to a fresh database and fails on drift.
 - Local toolchain note: the machine currently has Node 16. The project targets Node 22; install it (nvm-windows or fnm) before the code phase.

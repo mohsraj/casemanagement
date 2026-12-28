@@ -1,6 +1,6 @@
 # 0010. Test stack: Vitest, Testcontainers, Playwright
 
-- **Status:** Accepted 2026-12-27
+- **Status:** Accepted 2026-12-27, amended 2026-12-28 for ADR 0012 (object store)
 - **Date:** 2026-12-27
 - **Drivers:** section 10 acceptance check (fixtures through API and UI), RUN-01, RUN-02, SLA-06, WFL-06, NFR-04, NFR-06, decision 19 (migrations applied to a fresh database in CI). Decision 29.
 
@@ -10,7 +10,7 @@ The acceptance checks that matter most cannot be proved with mocks. Section 10 r
 
 ## Decision
 
-Vitest for unit and integration tests, Testcontainers to run real PostgreSQL, Redis and MinIO in integration tests, Playwright for UI acceptance.
+Vitest for unit and integration tests, Testcontainers to run real PostgreSQL, Valkey and the S3-compatible object store (SeaweedFS, decision 55, ADR 0012) in integration tests, Playwright for UI acceptance.
 
 - Every test name carries the requirement IDs it proves, so the register can point at tests by name.
 - The T1 to T7 fixtures are one seed package and one expected-decision table, run twice: through the generated API client (ADR 0007) and through Playwright. The retained evidence (policy version, memberships, evaluation time, decision explanation, redacted evidence) is asserted, not only the decision.

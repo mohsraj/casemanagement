@@ -1,0 +1,13 @@
+# Shared setup: Node from .nvmrc (decision 20), pnpm from package.json's packageManager, cached install.
+name: Setup Node and pnpm
+description: Install Node 22 from .nvmrc, pnpm from packageManager, and workspace dependencies.
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - shell: bash
+      run: pnpm install --frozen-lockfile

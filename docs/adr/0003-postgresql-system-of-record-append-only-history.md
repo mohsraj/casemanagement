@@ -1,6 +1,6 @@
 # 0003. PostgreSQL as the single system of record with append-only history
 
-- **Status:** Accepted 2026-12-26, revised 2026-12-27
+- **Status:** Accepted 2026-12-26, revised 2026-12-27, amended 2026-12-28 for ADR 0012 (object store)
 - **Date:** 2026-12-26
 - **Drivers:** REP-02, REP-03, OPS-04, OPS-05, OPS-07, SLA-06, RUN-03. Decisions 2, 32, 33 and 34.
 
@@ -14,11 +14,11 @@ PostgreSQL 16 holds every record, configuration version, workflow instance, time
 
 - The application database role has `SELECT` and `INSERT` on audit and history tables and no `UPDATE` or `DELETE`. Triggers reject updates, and reject deletes from any role but the retention role, as a second lock. No runtime role owns the tables (ADR 0004).
 - Retention (OPS-07) is row-level, per record type and trigger. The retention job runs under its own database role, the only one with `DELETE` on tenant tables and their history and the only one with a `DELETE` row-level security policy (ADR 0004); it sets the tenant before each disposal. A trigger rejects the deletion of any row under an active preservation hold, so neither the job nor a mistaken release can bypass a hold. Every disposal first writes a disposition row: record type, identifier, tenant, trigger, authorizer and time.
-- The disposition ledger survives independently of the database backup. Each disposition row is also appended to a write-once ledger in a separate MinIO bucket with object lock, outside the database backup set. After a restore from an older snapshot, the retention job replays the ledger and re-disposes everything recorded after the snapshot before the system accepts traffic, so a disposed record cannot come back silently (OPS-07).
+- The disposition ledger survives independently of the database backup. Each disposition row is also appended to a write-once ledger in a separate bucket of the S3-compatible object store (ADR 0012) with object lock in compliance mode, outside the database backup set. After a restore from an older snapshot, the retention job replays the ledger and re-disposes everything recorded after the snapshot before the system accepts traffic, so a disposed record cannot come back silently (OPS-07).
 - Per-tenant disposal (ADR 0004) is the same path: a row-level delete by `tenant_id` under the retention role, history and audit rows included.
 - A global insert-only audit table with no tenant column records events that have no tenant: operator actions, failed sign-ins for unknown users and denials issued before a tenant is resolved (REP-03, decision 21). Only the operator role reads it.
 - The workflow history table records previous and new state, workflow version, actor or service, delegation, time, reason, rule outcome and action results (RUN-03). A failed action is replayed from its history row without repeating the transition.
-- Attachment bytes live in MinIO (ADR 0005). Their metadata, content hash and encryption key reference live in PostgreSQL, so a backup pair is reconcilable by hash.
+- Attachment bytes live in the S3-compatible object store (ADR 0005, ADR 0012). Their metadata, content hash and encryption key reference live in PostgreSQL, so a backup pair is reconcilable by hash.
 - The queue store (Redis-compatible, ADR 0005) holds only transient queue state. Everything in it can be rebuilt from the outbox and timer tables, so it is not backed up.
 - Full-text search uses PostgreSQL. A separate search index is not introduced until a measured need against NFR-01.
 - Audit tables are partitioned by month from the first migration for query performance and archiving only. Dropping a partition is never the disposal mechanism. A partition may be detached and archived only after the retention job has verified that every row in it is disposed or past retention and under no hold.

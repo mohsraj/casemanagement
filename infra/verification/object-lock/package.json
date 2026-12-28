@@ -1,0 +1,9 @@
+{
+  "name": "object-lock-verification",
+  "private": true,
+  "type": "module",
+  "description": "Proof scripts for S3 object lock, legal hold and versioning on the local object store (docs/ops/object-store-verification.md). Not part of the pnpm workspace.",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0"
+  }
+}

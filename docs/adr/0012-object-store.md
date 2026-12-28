@@ -35,7 +35,7 @@ Consequences for the code and schema:
 
 - **Stay on MinIO community edition.** Archived, source-only, no further security fixes; fails OPS-01 and NFR-06 for a regulated deployment. Lost.
 - **MinIO AIStor Free.** A free licence of the commercial product; terms not reviewed, licence conditions may change, and the project has not confirmed the absence of telemetry or licence checks (SUP-04). Not excluded for a customer who already licenses AIStor, but not the default.
-- **Garage.** AGPL-3.0, designed for geo-distributed small clusters; object lock was not confirmed and AGPL needs a legal review under SUP-06 before a bank deployment. Not pursued now.
+- **Garage.** AGPL-3.0, designed for geo-distributed small clusters; no object lock, versioning or legal hold (Platform's facts table in `docs/ops/object-store-verification.md`), and AGPL needs a legal review under SUP-06 before a bank deployment. Not pursued now.
 - **Ceph RADOS Gateway.** Mature, object lock supported, but a Ceph cluster is far heavier than this platform's storage needs and its own operations burden (OPS-01 inventory, backup, sizing). Reserved for a customer who already runs Ceph.
 - **Attachments as PostgreSQL large objects or `bytea`.** One backup set, one transaction, no second component. Lost on size: attachment volume would dominate the database backup and restore time (OPS-04), and the write-once ledger would then live in the same failure domain as the rows it protects, which defeats ADR 0003's purpose.
 - **Cloud object storage.** Forbidden by OPS-01 and ADR 0005 for the Bank; a customer who hosts in a private cloud can still point the adapter at an S3 endpoint.
@@ -43,10 +43,12 @@ Consequences for the code and schema:
 ## Consequences
 
 - One adapter, one conformance suite, two supported images; switching stores is a configuration and migration-of-objects exercise, not a code change.
-- Object lock in compliance mode must be verified by test on the chosen image before the first retention disposal is trusted; the Platform track owns that test and the user owns the choice.
+- Object lock in compliance mode, legal hold and versioning were proven on SeaweedFS 4.59 in single-node mode by the Platform track on 2026-12-27 (`docs/ops/object-store-verification.md`: 54 scripted steps, none failed, lock state surviving a restart). The same scripts must be re-run against the HA layout with a shared filer store before production sign-off, and against RustFS before it is offered. Lock protects versions, not keys, so the ledger writes one key per disposition, sets a bucket default rule so no version arrives unlocked, and reads through `ListObjectVersions`. The user owns the choice.
 - Follow-up: Platform updates `docs/ops/` and the OPS-01 inventory with the chosen image and licence; Core writes the adapter and the conformance suite in the code phase; decision 55 is recorded when the user decides.
 
 ## Sources
+
+- Platform proof and facts table: `docs/ops/object-store-verification.md`, scripts and logs in `infra/verification/object-lock/`
 
 - SeaweedFS object lock and WORM overview: https://deepwiki.com/seaweedfs/seaweedfs/7.1-object-locking-and-worm
 - RustFS 1.0 general availability: https://linuxiac.com/rustfs-1-0-s3-compatible-object-storage-reaches-ga/
