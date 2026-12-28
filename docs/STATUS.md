@@ -21,7 +21,7 @@ Updated: 2026-12-27
 2. Done: ADRs 0001 to 0010 in `docs/adr/`, reviewed by the `spec-reviewer` agent and by a second Claude session, all findings applied (decisions 31 to 36 added); awaiting the user's own review. ADR 0004 revised 2026-12-27 (decisions 48, 50). The policy-to-SQL spike on `spike/policy-sql` is unblocked (Node 22 and pnpm 12 installed 2026-12-27) and is the Core track's next step. ADR 0011 contracts package conventions added 2026-12-27.
 3. Done: design doc 01 domain and record model, Reviewed 2026-12-27 (spec-reviewer twice, then user), decisions 37 to 39 and 52.
 4. Done: design doc 02 multi-tenancy and isolation, Reviewed 2026-12-27, decisions 40 to 43, 48 to 50, 53 and 54.
-5. Done: design doc 03 access policy engine with T1 to T7 as named tests, Reviewed 2026-12-27, decisions 44 to 47 and 51; spike findings section to be filled once the toolchain exists.
+5. Done: design doc 03 access policy engine with T1 to T7 as named tests, Reviewed 2026-12-27, decisions 44 to 47 and 51; spike `spike/policy-sql` ran 2026-12-28 (14 tests green, findings written, branch deleted, decision 66).
 6. Design docs 04 workflow and execution, 05 timers and calendar, then 06 intake and channels, 07 integration catalogue, 08 deployment and operations.
 7. Code phase: pnpm workspace, Node 22, first migration (tenant, org tree, groups, audit), policy engine with T1 to T7 passing.
 
@@ -29,7 +29,7 @@ Updated: 2026-12-27
 
 | Track | State | Next |
 |---|---|---|
-| core | open, this session | design doc 03 fixes from the user's review applied; spike `spike/policy-sql` next; then the first migration plan |
+| core | open, this session | review rounds applied to docs 01 to 03, spike done, ADRs 0011 and 0012 written; next: the first migration plan (section of design doc 02), then `packages/contracts` and `packages/core` once the workspace exists |
 | platform | open, no session yet | local Docker Compose stack, CI skeleton, integration and ops READMEs |
 | ui | open, limited scope | shadcn/ui setup, tokens, RTL proof, i18n; renderer waits for design doc 01 |
 | intake, workflow, timers | closed until M1 | |

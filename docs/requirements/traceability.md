@@ -31,7 +31,7 @@
 | ORG-01 | B | 04 | Organization tree | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
 | ORG-02 | B | 04 | Taxonomy | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
 | ORG-03 | B | 04 | Local administration | 0-foundation | core | | open | | |
-| ORG-04 | P | 04 | Forms and fields | 0-foundation | core | 01 | designed | | design doc Reviewed 2026-12-27 |
+| ORG-04 | P | 04 | Forms and fields | 0-foundation | core | 01 (pinning only) | open | | design doc 01 covers only the form-version pinning and field retirement; typed fields, controlled lists, translations, conditional visibility and server validation are undesigned (forms design doc, with the UI track) |
 | ORG-05 | P | 04 | Screening | 2-intake | intake | | open | | |
 | ORG-06 | P | 04 | Safe consolidation | 2-intake | intake | | open | | |
 | RTE-01 | B | 05 | Immediate routing | 1-baseline | intake | | open | | |
@@ -59,11 +59,11 @@
 | IAM-04 | P | 08 | Membership sources | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
 | IAM-05 | P | 08 | Delegation | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
 | IAM-06 | P | 08 | Separation of duties | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
-| POL-01 | P | 09 | Visual conditions | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-01 | P | 09 | Visual conditions | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied; spike confirmed compilation 2026-12-28 |
 | POL-02 | P | 09 | Decision order | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
 | POL-03 | P | 09 | Protected records | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
 | POL-04 | P | 09 | Granularity | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
-| POL-05 | P | 09 | Consistent enforcement | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
+| POL-05 | P | 09 | Consistent enforcement | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied; spike confirmed compilation 2026-12-28 |
 | POL-06 | P | 09 | Simulation and exceptions | 0-foundation | core | 03 | designed | | design doc Reviewed 2026-12-27; user-review findings applied |
 | WFL-01 | P | 11 | Definitions | 3-workflow-cases | workflow | | open | | |
 | WFL-02 | P | 11 | Selection | 3-workflow-cases | workflow | | open | | |
