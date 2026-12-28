@@ -20,10 +20,10 @@ concurrency:
 env:
   CI: "true"
   # Development-only credentials matching infra/compose.yaml; never real secrets (OPS-06).
-  DATABASE_URL_MIGRATION: postgres://app_migration:migration@127.0.0.1:5432/complaint
-  DATABASE_URL_APPLICATION: postgres://app_application:application@127.0.0.1:5432/complaint
-  DATABASE_URL_OPERATOR: postgres://app_operator:operator@127.0.0.1:5432/complaint
-  DATABASE_URL_RETENTION: postgres://app_retention:retention@127.0.0.1:5432/complaint
+  DATABASE_URL_MIGRATION: postgres://migration_role:migration@127.0.0.1:5432/complaint
+  DATABASE_URL_APP: postgres://app_role:app@127.0.0.1:5432/complaint
+  DATABASE_URL_OPERATOR: postgres://operator_role:operator@127.0.0.1:5432/complaint
+  DATABASE_URL_RETENTION: postgres://retention_role:retention@127.0.0.1:5432/complaint
   QUEUE_URL: redis://127.0.0.1:6379
   S3_ENDPOINT: http://127.0.0.1:8333
   S3_ACCESS_KEY: devaccesskey
@@ -70,14 +70,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - name: Start a fresh PostgreSQL with the four roles
+      - name: Start a fresh PostgreSQL with the design doc 02 roles
         run: docker compose -f infra/compose.yaml up -d --wait postgres
-      - name: Roles exist
+      - name: Roles exist (four login roles, two definer roles)
         run: |
           docker compose -f infra/compose.yaml exec -T postgres \
-            psql -U postgres -d complaint -tAc "select rolname from pg_roles where rolname like 'app_%' order by 1" \
+            psql -U postgres -d complaint -tAc "select rolname || ' ' || rolcanlogin from pg_roles where rolname in ('migration_role','app_role','operator_role','retention_role','guard_role','tenant_admin_fn_role') order by 1" \
             | tee roles.txt
-          test "$(wc -l < roles.txt)" -eq 4
+          test "$(wc -l < roles.txt)" -eq 6
+          test "$(grep -c ' true$' roles.txt)" -eq 4
+          test "$(grep -c ' false$' roles.txt)" -eq 2
       - name: Apply every migration as the migration role
         run: pnpm run db:migrate
         env:
@@ -122,7 +124,7 @@ jobs:
       - name: Run fixtures T1 to T7
         run: pnpm run test:fixtures
         env:
-          DATABASE_URL: ${{ env.DATABASE_URL_APPLICATION }}
+          DATABASE_URL: ${{ env.DATABASE_URL_APP }}
       - if: always()
         run: docker compose -f infra/compose.yaml down -v
 

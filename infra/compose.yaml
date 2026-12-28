@@ -1,5 +1,5 @@
 # Local development stack for the complaint and oversight platform.
-# Decisions 2, 34, 36, 37 and ADR 0005. Documented in docs/ops/local-development.md.
+# Decisions 2, 34, 36, 55 and ADR 0005. Documented in docs/ops/local-development.md.
 # Every image is pinned, runs on this machine only and makes no outbound connection (OPS-01, SUP-04).
 # Ports bind to 127.0.0.1 so nothing is reachable from the network.
 
@@ -13,11 +13,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-complaint}
       POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:-postgres}
-      # Passwords for the four runtime roles created by infra/postgres/init/01-roles.sql (decision 31).
-      APP_MIGRATION_PASSWORD: ${APP_MIGRATION_PASSWORD:-migration}
-      APP_APPLICATION_PASSWORD: ${APP_APPLICATION_PASSWORD:-application}
-      APP_OPERATOR_PASSWORD: ${APP_OPERATOR_PASSWORD:-operator}
-      APP_RETENTION_PASSWORD: ${APP_RETENTION_PASSWORD:-retention}
+      # Passwords for the four login roles created by infra/postgres/init/01-roles.sql (design doc 02).
+      MIGRATION_ROLE_PASSWORD: ${MIGRATION_ROLE_PASSWORD:-migration}
+      APP_ROLE_PASSWORD: ${APP_ROLE_PASSWORD:-app}
+      OPERATOR_ROLE_PASSWORD: ${OPERATOR_ROLE_PASSWORD:-operator}
+      RETENTION_ROLE_PASSWORD: ${RETENTION_ROLE_PASSWORD:-retention}
     command:
       - postgres
       - -c
@@ -36,7 +36,7 @@ services:
       retries: 12
 
   valkey:
-    # Queue store for BullMQ (decision 37). Holds no durable state; never backed up (decision 34).
+    # Queue store for BullMQ (decision 55). Holds no durable state; never backed up (decision 34).
     image: valkey/valkey:9.2.2-alpine
     container_name: cp-valkey
     command:
@@ -56,7 +56,7 @@ services:
       retries: 12
 
   seaweedfs:
-    # S3-compatible object store for attachments (decision 37). Single-node mode for development:
+    # S3-compatible object store for attachments (decision 55). Single-node mode for development:
     # master, volume server, filer and S3 gateway in one process.
     image: chrislusf/seaweedfs:4.59
     container_name: cp-seaweedfs

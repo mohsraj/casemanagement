@@ -1,6 +1,6 @@
 # Local development environment
 
-- **Track:** Platform. **Covers:** developer setup for every track; decision 20 (Node 22 through fnm), decisions 31, 34, 36, 37, ADR 0005, ADR 0010.
+- **Track:** Platform. **Covers:** developer setup for every track; decision 20 (Node 22 through fnm), decisions 31, 34, 36, 55, ADR 0005, ADR 0010.
 - **Stack file:** `infra/compose.yaml`. **Variables:** `infra/.env.example`.
 
 The local stack runs the three stateful services the platform needs plus a mail sink, all on this
@@ -53,34 +53,37 @@ database and its roles on the next start.
 |---|---|---|---|---|
 | postgres | `postgres:16.16-alpine` | 5432 | System of record (ADR 0003). `wal_level=logical` so change capture can be tried later. | PostgreSQL Licence |
 | valkey | `valkey/valkey:9.2.2-alpine` | 6379 | Queue store for BullMQ. Persistence off: everything in it is rebuilt from the outbox and timer tables (decision 34). | BSD-3-Clause |
-| seaweedfs | `chrislusf/seaweedfs:4.59` | 8333 S3, 9333 master, 8888 filer | S3-compatible object store for attachments (decision 37). Single process in development. | Apache-2.0 |
+| seaweedfs | `chrislusf/seaweedfs:4.59` | 8333 S3, 9333 master, 8888 filer | S3-compatible object store for attachments (decision 55). Single process in development. | Apache-2.0 |
 | mailpit | `axllent/mailpit:v1.35.1` | 1025 SMTP, 8025 web | Catches every outbound mail. Open http://127.0.0.1:8025 to read it. | MIT |
 
 ### Connection strings for application configuration
 
 | Setting | Development value |
 |---|---|
-| Database, migration role | `postgres://app_migration:migration@127.0.0.1:5432/complaint` |
-| Database, application role | `postgres://app_application:application@127.0.0.1:5432/complaint` |
-| Database, operator role | `postgres://app_operator:operator@127.0.0.1:5432/complaint` |
-| Database, retention role | `postgres://app_retention:retention@127.0.0.1:5432/complaint` |
+| Database, `migration_role` | `postgres://migration_role:migration@127.0.0.1:5432/complaint` |
+| Database, `app_role` | `postgres://app_role:app@127.0.0.1:5432/complaint` |
+| Database, `operator_role` | `postgres://operator_role:operator@127.0.0.1:5432/complaint` |
+| Database, `retention_role` | `postgres://retention_role:retention@127.0.0.1:5432/complaint` |
 | Queue store | `redis://127.0.0.1:6379` (Valkey speaks the same protocol) |
 | S3 endpoint | `http://127.0.0.1:8333`, path-style addressing, region `us-east-1` |
 | S3 credentials | `devaccesskey` / `devsecretkey` from `infra/seaweedfs/s3.json` |
 | SMTP | `smtp://127.0.0.1:1025`, any or no credentials |
 
-Application connection strings use the application role, never the migration role (ADR 0004).
-Migrations and the CI clean-apply job use the migration role. Tests that prove RLS and grants
-connect as each role in turn (ADR 0010).
+Application connection strings use `app_role`, never `migration_role` (ADR 0004). Migrations
+and the CI clean-apply job use `migration_role`. Only the operator process holds the
+`operator_role` credential (decision 54). Tests that prove RLS and grants connect as each role
+in turn (ADR 0010).
 
 ### Database roles
 
-`infra/postgres/init/01-roles.sql` runs on the first start and creates the four roles of
-decision 31: `app_migration` (owns schema `app`), `app_application`, `app_operator` and
-`app_retention`. Role names are provisional until design doc 02 fixes them. Core's migrations own
-the grants, the `FORCE ROW LEVEL SECURITY` settings and the policies; the init script only makes
-sure the roles exist and that `public` is not writable by everyone. Changing the script has no
-effect on an existing volume; run `docker compose down -v` to apply it.
+`infra/postgres/init/01-roles.sql` runs on the first start and creates the roles fixed by design
+doc 02 (decisions 31, 48, 53): the login roles `migration_role` (owns schema `app`), `app_role`,
+`operator_role` and `retention_role`, and the login-less definer roles `guard_role` and
+`tenant_admin_fn_role`, which `migration_role` is a member of so that migrations can create the
+functions they own. Core's migrations own the grants, the `FORCE ROW LEVEL SECURITY` settings,
+the policies, triggers and functions; the init script only makes sure the roles exist and that
+`public` is not writable by everyone. Changing the script has no effect on an existing volume;
+run `docker compose down -v` to apply it.
 
 ### Object store
 
@@ -107,7 +110,7 @@ the mail adapter is built. See `docs/integration/README.md`.
 
 ```
 docker compose ps                                   # State "healthy" for all four
-docker compose exec postgres psql -U postgres -d complaint -c "\du"   # four app_* roles
+docker compose exec postgres psql -U postgres -d complaint -c "\du"   # six roles, four can log in
 docker compose exec valkey valkey-cli ping          # PONG
 curl -s http://127.0.0.1:9333/cluster/status         # SeaweedFS master JSON
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8025/readyz   # 200
