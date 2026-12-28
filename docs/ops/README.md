@@ -1,8 +1,8 @@
 # Deployment and operations
 
 - **Track:** Platform. **Design document 10** (DOCUMENTATION_PLAN.md) grows from this file.
-- **Covers:** OPS-01 to OPS-07, NFR-01 to NFR-06, SUP-04. Grounded in ADR 0005 and decisions 31, 33, 34, 36, 37.
-- **Companion files:** `local-development.md` (developer stack), later `backup-restore.md`, `exit-export.md`, `sizing.md`.
+- **Covers:** OPS-01 to OPS-07, NFR-01 to NFR-06, SUP-04. Grounded in ADR 0005 and decisions 31, 33, 34, 36, 55.
+- **Companion files:** `local-development.md` (developer stack), `object-store-verification.md` (object lock proof and ADR 0011 facts), later `backup-restore.md`, `exit-export.md`, `sizing.md`.
 
 This file holds the topology sketch and the format of the OPS-01 dependency list. Sizing,
 backup and restore runbooks, the exit procedure and the NFR test approach are added as their
@@ -72,11 +72,11 @@ The same images, spread over at least three hosts, on Compose with an external o
 | worker | Two or more replicas; BullMQ gives each job to one worker | Lost jobs are re-queued after the lock expires; every job is idempotent through the execution ID (RUN-02) | None |
 | PostgreSQL | Primary and synchronous standby, managed by Patroni or repmgr; pgBackRest WAL archiving | Promote the standby; applications reconnect through the proxy or a virtual address | Durable, backed up |
 | Valkey | Primary, replica and three Sentinels | Sentinel promotes the replica; timers and outbox are rebuilt from PostgreSQL if everything is lost (SLA-06, decision 34) | Transient, not backed up |
-| SeaweedFS | Three masters, volume servers with replication `001` or higher, two filers, two S3 gateways | Master election; replicated volumes | Durable, backed up by replication to a second cluster or bucket mirror |
+| SeaweedFS | Three masters (Raft), volume servers with replication `001` or higher, two or more filers, two or more S3 gateways. Filers in HA need a shared filer store for the metadata instead of the embedded LevelDB: PostgreSQL (the project's own, in a separate database), MySQL, Cassandra, etcd, TiKV, Redis or another store from the SeaweedFS filer-store list. Object lock, legal hold and versioning metadata live in that store. | Master election; replicated volumes; any filer serves any request once the store is shared | Durable: volumes backed up by replication to a second cluster or bucket mirror; the filer store backed up with its own tooling (pgBackRest when it is PostgreSQL) |
 | Metrics and alerting | Prometheus-compatible exporters on every service, Alertmanager, Grafana | Alerting itself is monitored by a dead man's switch | Metrics history, short retention |
 | Log aggregation | Loki, or the customer's SIEM over syslog | Local buffer on each host | Logs, customer's retention |
 | Backup tooling | pgBackRest repository on separate storage; object store replication target | Restore drills (OPS-04) | Backups |
-| Key store | Customer's KMS or HSM; else HashiCorp Vault with auto-unseal; sealed file key as documented fallback | Vault HA with Raft | Attachment master keys |
+| Key store | Customer's KMS or HSM; else HashiCorp Vault with auto-unseal; sealed file key as documented fallback | Vault HA with Raft. Lost connectivity: tenant key-encryption keys already unwrapped stay in process memory, so running services keep serving attachments; a restart, a tenant provisioning, a key rotation or a tenant disposal waits and is retried from the outbox; cases, workflow and mail continue (OPS-02, decision 42) | Attachment master keys |
 | NTP | Customer's time source on every host | Alert on drift above 100 ms; SLA clocks depend on it (SLA-01) | None |
 
 Failure points and mitigations are listed per component in the dependency list below. Single-host
@@ -126,14 +126,14 @@ answers both. Every component ships with these columns; no row may be blank at h
 
 ### Current rows
 
-Verified 2026-12-27 (decision 37). Rows are added as components enter the stack. Owner is blank
+Verified 2026-12-27 (decision 55). Rows are added as components enter the stack. Owner is blank
 until the customer's IT and security name one.
 
 | Component | Role | Version | Licence | Source | Phones home | Lost connectivity | Failure point | Mitigation | Owner | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | PostgreSQL | System of record; nothing works without it | 16.16 | PostgreSQL | Docker Hub `postgres`, official image | no | Platform unavailable; no data loss up to the last committed transaction | Single instance in pilot | Standby and WAL archiving in HA; restore from pgBackRest | | postgresql.org/about/licence, 2026-12-27 |
 | Valkey | Queue store for the worker | 9.2.2 | BSD-3-Clause | Docker Hub `valkey/valkey` | no | Jobs pause; API keeps working; timers and outbox resume from PostgreSQL when it returns (SLA-06) | Single instance in pilot | Sentinel in HA; never backed up, rebuilt (decision 34) | | github.com/valkey-io/valkey COPYING, 2026-12-27 |
-| SeaweedFS | Attachment store | 4.59 | Apache-2.0 | Docker Hub `chrislusf/seaweedfs` | no | Attachments cannot be opened or uploaded; cases, workflow and mail continue | Single instance in pilot | Replicated volumes in HA; bucket mirror for backup; any S3 store replaces it (decision 37) | | github.com/seaweedfs/seaweedfs, 2026-12-27 |
+| SeaweedFS | Attachment store | 4.59 | Apache-2.0 | Docker Hub `chrislusf/seaweedfs` | no | Attachments cannot be opened or uploaded; cases, workflow and mail continue | Single instance in pilot | Replicated volumes in HA; bucket mirror for backup; any S3 store replaces it (decision 55) | | github.com/seaweedfs/seaweedfs, 2026-12-27 |
 | Node.js runtime | Runs api, worker and build | 22 LTS | MIT | nodejs.org, in our images | no | n/a, inside the image | | | | nodejs.org/en/about/previous-releases |
 | NestJS, Drizzle, BullMQ, React and other npm dependencies | Application framework | per lockfile | MIT (each verified by the licence check in CI) | npm registry, vendored into the image at build | no | n/a, inside the image | | | | `pnpm licenses list` output archived per release |
 | Arabic and Latin fonts | UI text, bundled, never fetched (ADR 0006) | per `packages/ui` | OFL-1.1 (Noto Sans Arabic, Noto Naskh Arabic, IBM Plex Sans Arabic) | Google Fonts repository | no | n/a | | | | fonts.google.com licence pages, 2026-12-27 |
@@ -141,6 +141,10 @@ until the customer's IT and security name one.
 
 Components still to be chosen, each getting a row when it is: reverse proxy, metrics and
 alerting, log aggregation, backup tooling, key store, NTP client, Testcontainers images for CI.
+The key store row's "Lost connectivity" entry is already fixed by the HA table above: unwrapped
+tenant keys stay in memory, so serving continues; provisioning, rotation, disposal and restarts
+wait. The object store's row depends on ADR 0011; the facts it needs are in
+`object-store-verification.md`.
 External connections (identity provider, mail server, SMS gateway, bank exchange, AI gateway) get
 one row per adapter the tenant configures, with the same columns; the adapter catalogue in
 `docs/integration/README.md` supplies the "Lost connectivity" text.
