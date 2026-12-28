@@ -25,14 +25,19 @@ Check items off as they finish. At each milestone move finished groups to Done a
 ## Platform
 
 - [x] Install `fnm` through winget on the development machine; verify `.nvmrc` selects Node 22; install pnpm (fnm 1.39, Node 22.24, pnpm 12.31 via corepack; PowerShell profile needs `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` by the user)
-- [x] Choose the queue store image (Redis 7.2 BSD, Redis 8 AGPL or Valkey BSD), verify MinIO community edition licence status, list font licences; record in `DECISIONS.md` (SUP-04, decision 36) — decision 37: Valkey, SeaweedFS replaces archived MinIO, OFL fonts
-- [ ] Core: amend ADR 0005 and ADR 0010 for decision 37 (SeaweedFS instead of MinIO, Valkey as the queue store); Platform proposes the wording
+- [x] Choose the queue store image (Redis 7.2 BSD, Redis 8 AGPL or Valkey BSD), verify MinIO community edition licence status, list font licences; record in `DECISIONS.md` (SUP-04, decision 36) — decision 55: Valkey, SeaweedFS replaces archived MinIO, OFL fonts
+- [ ] Core: ADR 0011 (object store, Proposed) and amendments to ADR 0005 and ADR 0010 for decision 55; cite `docs/ops/object-store-verification.md`
+- [x] Adopt design doc 02 role names in `infra/postgres/init/01-roles.sql`, compose, CI and local-development.md (migration_role, app_role, operator_role, retention_role, guard_role, tenant_admin_fn_role); volume recreated and verified 2026-12-27
+- [x] Object lock proof on SeaweedFS 4.59: compliance retention, legal hold, versioning, restart persistence; 54 steps, 0 failed; `docs/ops/object-store-verification.md`, scripts in `infra/verification/object-lock/`
+- [x] Facts table for ADR 0011 (SeaweedFS, Garage, RustFS, Ceph RGW) in the same file
+- [x] Ops README: shared filer store for SeaweedFS HA, key store lost-connectivity entry
+- [x] Draft adapter interfaces in `docs/integration/adapter-interfaces.md` (DirectorySource, IdentityProvider, MailboxSource, MailSender, SmsSender with health() and describe())
 - [x] Docker Compose for local development: Postgres 16, queue store, S3 store, mail sink; `docs/ops/local-development.md` (`infra/compose.yaml`, verified healthy 2026-12-27)
 - [x] GitHub Actions CI skeleton: lint, type check, unit tests, migration clean-apply job, policy fixtures gate (allowed to fail until M1) — `.github/workflows/ci.yml`, plus licence gate and Compose validation; root `package.json` and `pnpm-workspace.yaml` created
 - [ ] Remove `continue-on-error` from the policy-fixtures job at M1
 - [x] `docs/integration/README.md`: adapter categories, per-tenant configuration shape, degraded-mode rule
 - [x] `docs/ops/README.md`: topology sketch and the OPS-01 dependency list format
-- [ ] Propose `packages/contracts` adapter interfaces (`DirectorySource`, `IdentityProvider`, `MailboxSource`, `MailSender`, `SmsSender`) in a `contract/` pull request once Core publishes the tenant context type
+- [ ] Move the adapter interfaces from `docs/integration/adapter-interfaces.md` into `packages/contracts` in a `contract/` pull request once Core publishes the tenant context type
 - [ ] Pick reverse proxy, metrics, log aggregation, backup tooling, key store and NTP client images; add their OPS-01 rows
 - [ ] Push the repository once the user provides the GitHub remote
 
