@@ -30,7 +30,7 @@ Updated: 2026-12-27
 | Track | State | Next |
 |---|---|---|
 | core | open, this session | policy-to-SQL spike, design docs 01-03 |
-| platform | open, session active | Done 2026-12-27: toolchain (fnm, Node 22, pnpm 12), decision 37 licences, Compose stack (`infra/`), CI skeleton, integration and ops READMEs. Next: adapter interfaces in `packages/contracts`, remaining OPS-01 component rows |
+| platform | open, session active | Done 2026-12-27: toolchain (fnm, Node 22, pnpm 12), decision 55 licences, Compose stack (`infra/`), CI skeleton, integration and ops READMEs. Next: adapter interfaces in `packages/contracts`, remaining OPS-01 component rows |
 | ui | open, limited scope | shadcn/ui setup, tokens, RTL proof, i18n; renderer waits for design doc 01 |
 | intake, workflow, timers | closed until M1 | |
 | specialist | closed until M2 | |

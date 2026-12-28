@@ -11,7 +11,7 @@
 
 ## Provides
 
-Adapter interfaces and reference implementations, Docker Compose for local development (Postgres 16, Valkey, SeaweedFS as the S3 store, Mailpit as the mail sink; decision 37), CI pipeline that runs every track's tests and the policy fixtures (`.github/workflows/ci.yml`), the OPS-01 dependency list (`docs/ops/README.md`) and the adapter catalogue (`docs/integration/README.md`).
+Adapter interfaces and reference implementations, Docker Compose for local development (Postgres 16, Valkey, SeaweedFS as the S3 store, Mailpit as the mail sink; decision 55), CI pipeline that runs every track's tests and the policy fixtures (`.github/workflows/ci.yml`), the OPS-01 dependency list (`docs/ops/README.md`) and the adapter catalogue (`docs/integration/README.md`).
 
 ## Consumes
 
